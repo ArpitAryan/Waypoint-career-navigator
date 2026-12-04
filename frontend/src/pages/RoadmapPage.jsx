@@ -2,9 +2,13 @@ import Card from '../components/Card';
 import Tag from '../components/Tag';
 import { useApp } from '../context/AppContext';
 
+// Main component of the Roadmap page
 export default function RoadmapPage() {
+
+  // Get roadmap data, projects, statistics and toggle function
   const { roadmapData, projectsData, roadmapStats, toggleRoadmapTopic } = useApp();
 
+   // Show loading message if roadmap data is not available
   if (!roadmapData) {
     return (
       <main className="page-container">
@@ -16,11 +20,14 @@ export default function RoadmapPage() {
 
   return (
     <main className="page-container">
+       {/* Roadmap heading and progress details */}
       <div className="roadmap-header">
         <div>
           <p className="eyebrow">{roadmapData.scheduleLabel}</p>
           <h1 className="page-title">Your roadmap</h1>
         </div>
+
+         {/* Show completed topics and percentage */}
         <p className="roadmap-meta" aria-live="polite">
           {roadmapData.weekProgressLabel} &middot; {roadmapStats.completedCount} of{' '}
           {roadmapStats.totalCount} topics ({roadmapStats.percent}%)
