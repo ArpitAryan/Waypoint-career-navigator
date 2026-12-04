@@ -9,6 +9,7 @@ export default function GapsPage() {
   const navigate = useNavigate();
   const { gapsData } = useApp();
 
+  // Display a loading message while skill profile data is being fetched.
   if (!gapsData) {
     return (
       <main className="page-container">
@@ -27,6 +28,7 @@ export default function GapsPage() {
             You are about {gapsData.overallMatch}% of the way there.
           </h1>
 
+          {/* Display skill levels and highlight missing skills. */}
           <div className="gaps-list">
             {gapsData.skills.map((skill) => (
               <SkillBar
@@ -60,6 +62,7 @@ export default function GapsPage() {
             <h2 className="side-card-title">{gapsData.priority.title}</h2>
             <p className="side-card-copy">{gapsData.priority.description}</p>
             <div className="side-card-actions">
+              {/* Navigate to the roadmap page when the button is clicked. */}
               <Button onClick={() => navigate('/roadmap')}>See the roadmap</Button>
             </div>
           </Card>
