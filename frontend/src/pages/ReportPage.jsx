@@ -4,19 +4,19 @@ import Card from '../components/Card';
 import { useApp } from '../context/AppContext';
 
 export default function ReportPage() {
-  const navigate = useNavigate();
-  const { targetRole, interviewReport, resetInterview } = useApp();
+  const navigate = useNavigate(); // Used to navigate between pages
+  const { targetRole, interviewReport, resetInterview } = useApp(); // Getting interview data from context
 
   if (!interviewReport) {
     return (
       <main className="page-container">
-        <p className="eyebrow">LOADING</p>
+        <p className="eyebrow">LOADING</p>git add frontend/src/pages/ReportPage.jsx
         <h1 className="page-title">Preparing your report...</h1>
       </main>
     );
   }
 
-  const { scores, feedback } = interviewReport;
+  const { scores, feedback } = interviewReport; // Extracting scores and feedback from the report
 
   async function handlePractiseAgain() {
     await resetInterview();
