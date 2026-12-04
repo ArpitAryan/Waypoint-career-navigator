@@ -1,0 +1,6 @@
+{
+  "name": "Waypoint",
+  "description": "AI Career Navigator for students and early-career job seekers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
